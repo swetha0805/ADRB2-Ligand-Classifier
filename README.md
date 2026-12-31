@@ -5,6 +5,7 @@ The ADRB2 Ligand Classifier is a project that aims to classify small molecules a
 The project uses chemical structures represented as SMILES strings, molecular fingerprints generated with RDKit, and traditional machine-learning algorithms to make predictions.
 
 The streamlit web application allows users to enter a SMILES string and receive a predicted ligand class.
+Streamlit app url: https://adrb2-ligand-classifier-dtu8psxryhsusrqdbnksgj.streamlit.app/
 
 # **Scientific Background**
 
