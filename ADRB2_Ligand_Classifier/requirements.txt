@@ -1,0 +1,11 @@
+# Runtime dependencies imported directly by app.py
+numpy==2.6.0
+rdkit==2026.9.3
+streamlit==1.69.0
+
+# Pinned to the versions used to train and save the Logistic Regression
+# artifacts. app.py loads the version-independent JSON coefficients, but
+# these keep the repository's training/evaluation scripts reproducible.
+joblib==1.6.0
+pandas==3.1.2
+scikit-learn==1.10.0
