@@ -1,0 +1,60 @@
+ADRB2 Ligand Classifier - Final Quality Control Report
+================================================================
+
+1. DATASET PIPELINE
+----------------------------------------------------------------
+Raw ADRB2 records inspected: 9,951
+Cleaned assay-level records: 726
+Compound-level records: 358
+Train compounds: 286; Test compounds: 72
+Fingerprint features per compound: 2048
+
+2. LABEL INTEGRITY
+----------------------------------------------------------------
+Labels present in cleaned dataset: ['AGONIST', 'ANTAGONIST']
+Conflicting AGONIST/ANTAGONIST compounds in cleaned data: 0
+Compound IDs with multiple labels: 0
+Compound IDs with multiple SMILES: 0
+Train/test labels mismatching compound-level labels: 0
+Both classes present in train: YES
+Both classes present in test: YES
+
+3. SPLIT INTEGRITY / DIRECT LEAKAGE CHECKS
+----------------------------------------------------------------
+Molecule ChEMBL ID overlap between train and test: 0
+Exact SMILES overlap between train and test: 0
+Canonical SMILES overlap between train and test: 0
+InChIKey overlap between train and test: 0
+Bemis-Murcko scaffold overlap between train and test: 0
+Scaffolds appearing in both splits: 0
+Exact Morgan fingerprint duplicates across splits: 0
+Train/test scaffold counts: 161 train scaffolds, 40 test scaffolds
+Test fraction of compounds: 20.1%
+
+4. FEATURE INTEGRITY
+----------------------------------------------------------------
+Fingerprint values are binary 0/1: YES
+Missing values in train/test files: 0
+Invalid molecules during fingerprint recomputation: 0
+Fingerprint rows differing from fresh RDKit recomputation: 0
+
+5. MODEL EVALUATION CHECKS
+----------------------------------------------------------------
+Logistic Regression: accuracy=0.9722, macro precision=0.9677, macro recall=0.9767, macro F1=0.9714
+Random Forest: accuracy=0.9583, macro precision=0.9531, macro recall=0.9651, macro F1=0.9573
+Model comparison CSV exists: YES
+Logistic Regression confusion matrix PNG exists: YES
+Random Forest confusion matrix PNG exists: YES
+
+6. CAVEATS AND RESIDUAL RISKS
+----------------------------------------------------------------
+No direct compound, canonical structure, InChIKey, scaffold, or exact fingerprint overlap was found between train and test.
+Some test compounds are close analogs of training compounds: 12/72 have maximum Tanimoto similarity >= 0.90 and 30/72 have maximum similarity >= 0.80 (maximum observed: 0.982).
+This is not direct leakage, but it can make test performance look somewhat optimistic for completely novel scaffolds.
+The scaffold-aware split was optimized using overall class counts to match an approximately 80/20 split; this is label-informed stratified split design, not feature leakage into model training.
+The test set contains only 72 compounds, so model comparison metrics have limited precision and should be interpreted cautiously.
+The Streamlit app's model score is a model output score, not a calibrated biological probability or experimental evidence.
+
+QUALITY CONTROL STATUS: PASS WITH CAVEATS
+No blocking data-quality, label-consistency, or direct leakage issue was detected.
+

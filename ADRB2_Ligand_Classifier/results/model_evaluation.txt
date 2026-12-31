@@ -1,0 +1,69 @@
+ADRB2 Ligand Classifier - Model Evaluation Report
+================================================================
+
+DATASET SUMMARY
+----------------------------------------------------------------
+Training compounds: 286
+  Labels: AGONIST=170, ANTAGONIST=116
+Test compounds: 72
+  Labels: AGONIST=43, ANTAGONIST=29
+Features: 2048 Morgan fingerprint bits (radius=2)
+Fixed random seed: 42
+Same train/test split used for both models.
+
+MODEL SETTINGS
+----------------------------------------------------------------
+Logistic Regression: max_iter=5000, random_state=42
+Random Forest: n_estimators=300, random_state=42
+
+METRIC DEFINITIONS
+----------------------------------------------------------------
+Accuracy: fraction of all test compounds classified correctly.
+Precision: of compounds predicted as a class, fraction truly in that class.
+Recall: of compounds truly in a class, fraction correctly identified.
+F1-score: harmonic mean of precision and recall.
+Macro average: unweighted average of AGONIST and ANTAGONIST metrics.
+
+================================================================
+Logistic Regression
+================================================================
+Accuracy: 0.9722
+
+Per-class metrics:
+Class           Precision     Recall   F1-score  Support
+AGONIST            1.0000     0.9535     0.9762       43
+ANTAGONIST         0.9355     1.0000     0.9667       29
+Macro avg          0.9677     0.9767     0.9714       72
+
+Confusion matrix (rows = actual, columns = predicted):
+                     Pred AGONIST    Pred ANTAGONIST
+Actual AGONIST                 41                  2
+Actual ANTAGONIST               0                 29
+
+================================================================
+Random Forest
+================================================================
+Accuracy: 0.9583
+
+Per-class metrics:
+Class           Precision     Recall   F1-score  Support
+AGONIST            1.0000     0.9302     0.9639       43
+ANTAGONIST         0.9062     1.0000     0.9508       29
+Macro avg          0.9531     0.9651     0.9573       72
+
+Confusion matrix (rows = actual, columns = predicted):
+                     Pred AGONIST    Pred ANTAGONIST
+Actual AGONIST                 40                  3
+Actual ANTAGONIST               0                 29
+
+================================================================
+MODEL COMPARISON ON THE SAME TEST SET
+================================================================
+Model                   Accuracy   Macro P   Macro R  Macro F1
+Logistic Regression       0.9722    0.9677    0.9767    0.9714
+Random Forest             0.9583    0.9531    0.9651    0.9573
+
+Interpretation:
+Logistic Regression achieved higher accuracy and macro F1-score than Random Forest on this scaffold-based test split.
+The test set contains only 72 compounds, so metric differences should be interpreted cautiously.
+
