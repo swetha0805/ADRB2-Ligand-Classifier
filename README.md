@@ -1,10 +1,10 @@
 # **Project Overview**
 
-The ADRB2 Ligand Classifier is a project that aims to classify small molecules as either agonists or antagonists of the human beta-2 adrenergic receptor (ADRB2).
+The ADRB2 Ligand Classifier is a project that aims to classify small molecules as either agonists or antagonists of the human beta-2 adrenergic receptor (ADRB2). It was built with the assistance of OpenCode AI
 
 The project uses chemical structures represented as SMILES strings, molecular fingerprints generated with RDKit, and traditional machine-learning algorithms to make predictions.
 
-A simple Streamlit web application allows users to enter a SMILES string and receive a predicted ligand class.
+The streamlit web application allows users to enter a SMILES string and receive a predicted ligand class.
 
 # **Scientific Background**
 
@@ -24,14 +24,14 @@ The objective is to develop a machine-learning classifier that predicts whether 
 
 The project focuses on:
 
-Collecting ADRB2-related bioactivity data.
+- Collecting ADRB2-related bioactivity data.
 
-Cleaning and organizing chemical compound data.
+- Cleaning and organizing chemical compound data.
 
-Preparing agonist and antagonist labels.
+- Preparing agonist and antagonist labels.
 
-Converting SMILES strings into molecular fingerprints.
+- Converting SMILES strings into molecular fingerprints.
 
-Training and evaluating machine-learning models.
+- Training and evaluating machine-learning models.
 
-Building an interactive Streamlit prediction application.
+- Building an interactive Streamlit prediction application.
