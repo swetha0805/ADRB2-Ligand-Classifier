@@ -65,16 +65,16 @@ The models were evaluated using accuracy, precision, recall, F1-score, and confu
 # **How to Run the Project**
 
 ## **1. Clone the repository**
-'''git clone https://github.com/swetha0805/ADRB2-Ligand-Classifier.git '''
+```git clone https://github.com/swetha0805/ADRB2-Ligand-Classifier.git ```
 
 ## **2. Navigate to the project folder**
-'''cd ADRB2-Ligand-Classifier'''
+```cd ADRB2-Ligand-Classifier```
 
 ## **3. Install dependencies**
-'''pip install -r requirements.txt'''
+```pip install -r requirements.txt```
 
 ## **4. Launch the Streamlit application**
-'''streamlit run app.py'''
+```streamlit run app.py```
 
 # **Limitations**
 
